@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>События и вероятность · Теория вероятностей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--paper:#f4f3ee;--acc:#1c3bff;--line:rgba(127,127,127,.35);
+--sans:"Inter","Helvetica Neue",Helvetica,"Segoe UI","Microsoft YaHei UI",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);font-family:var(--sans)}
+.slide{position:absolute;inset:0;padding:7vh 7vw 12vh;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(4vw);transition:opacity .6s,transform .6s,visibility .6s}
+.slide.past{transform:translateX(-4vw)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background:var(--ink);color:var(--paper)}
+.blue{background:var(--acc);color:#fff}
+.grid{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:8.33vw 8.33vw;mask-image:linear-gradient(90deg,transparent 40%,#000)}
+.a{opacity:0;transform:translateY(2.4vh)}
+.active .a{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*.12s + .2s)}
+@keyframes up{to{opacity:1;transform:none}}
+.meta{font:500 14px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2.4vh}
+h1{font-weight:200;font-size:min(9.6vw,17vh);line-height:.95;letter-spacing:-.04em}
+h2{font-weight:200;font-size:min(5.6vw,10vh);line-height:1.02;letter-spacing:-.03em;margin-bottom:4vh}
+h1 b,h2 b{font-weight:300;font-style:italic;color:var(--acc)}
+.blue h1 b{color:#fff}.dark h2 b{color:#7f93ff}
+p,li{font-size:clamp(18px,1.4vw,26px);line-height:1.5;font-weight:400}
+.lead{font-size:clamp(20px,1.9vw,34px);font-weight:300;max-width:46vw}
+.cols{display:grid;gap:2.4vw}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1.1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}
+.card{border-top:2px solid currentColor;padding-top:1.6vh}
+.card h3{font:600 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1vh}
+.card .big{font-weight:200;font-size:min(4.4vw,8vh);letter-spacing:-.03em;line-height:1;margin-bottom:1vh}
+.card p{font-size:clamp(16px,1.2vw,22px)}
+.fill{background:var(--acc);color:#fff;padding:2.4vh 1.6vw;border:0}
+.f{font-weight:200;font-size:min(5vw,9vh);letter-spacing:-.02em;white-space:nowrap}
+.f var,var{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.8em;line-height:1.1}
+.fr>*:first-child{border-bottom:.05em solid currentColor;padding:0 .18em .04em}
+sub,sup{font-size:.55em}
+.tag{display:inline-block;font:500 14px var(--mono);border:1px solid currentColor;padding:.4vh .7vw;margin:0 .5vw .8vh 0;letter-spacing:.06em}
+.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dice{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(34vw,56vh)}
+.dice div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 clamp(13px,1.1vw,20px) var(--mono);border:1px solid rgba(255,255,255,.25);transition:.3s}
+.dice .h{font-weight:600;opacity:.6}.dice .hit{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.06)}
+button{font:500 14px var(--mono);letter-spacing:.06em;background:none;color:inherit;border:1px solid currentColor;padding:1vh 1.1vw;cursor:pointer;border-radius:0}
+button:hover,button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.big-n{font-weight:200;font-size:min(8vw,15vh);letter-spacing:-.04em;line-height:1}
+.note{font:400 14px var(--mono);opacity:.65;margin-top:1.4vh}
+svg{width:100%;height:24vh;display:block;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);z-index:9;transition:width .5s}
+#nav{position:fixed;right:3vw;bottom:3.4vh;z-index:9;display:flex;gap:8px;align-items:center;mix-blend-mode:difference;color:#fff;font:500 14px var(--mono)}
+#nav button{padding:.8vh 1vw}
+#hint{position:fixed;left:3vw;bottom:3.6vh;z-index:9;mix-blend-mode:difference;color:#fff;font:400 13px var(--mono);opacity:.6}
+@media(max-width:800px){.c3,.c2,.c4{grid-template-columns:1fr}.lead{max-width:none}.slide{overflow:auto;justify-content:flex-start;padding-top:6vh}h2{font-size:9vw}h1{font-size:15vw}.dice{width:80vw}}
+@media(prefers-reduced-motion:reduce){.a{opacity:1;transform:none;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="slide blue">
+<div class="grid"></div>
+<div class="meta a">Теория вероятностей · Глава 1</div>
+<h1 class="a" style="--d:1">События<br>и <b>вероятность</b></h1>
+<p class="lead a" style="--d:3;margin-top:5vh">Как описать случайность языком математики: от подбрасывания монеты до формулы <span class="fr"><span><var>m</var></span><span><var>n</var></span></span></p>
+<div class="meta a" style="--d:4;margin-top:6vh">Стрелки ← → · пробел · свайп</div>
+</section>
+
+<section class="slide light">
+<div class="meta a">01 · Основные понятия</div>
+<h2 class="a" style="--d:1">Испытание <b>и событие</b></h2>
+<p class="lead a" style="--d:2;margin-bottom:5vh">Испытание — выполнение комплекса условий. Результат испытания — событие. Подбросили монету: «выпал герб» — это событие.</p>
+<div class="grid-w cols c3">
+<div class="card a" style="--d:3"><h3>Достоверное · U</h3><div class="big"><var>P</var>=1</div><p>Происходит всегда. Из ящика только с красными шарами вынут красный.</p></div>
+<div class="card a" style="--d:4"><h3>Невозможное · V</h3><div class="big"><var>P</var>=0</div><p>Не происходит никогда. Белый шар из ящика с красными шарами.</p></div>
+<div class="card fill a" style="--d:5"><h3>Случайное · A, B, C</h3><div class="big">0 &lt; <var>P</var> &lt; 1</div><p>Может произойти, а может и нет. Именно о них говорит теория вероятностей.</p></div>
+</div>
+</section>
+
+<section class="slide dark">
+<div class="meta a">02 · Действия над событиями</div>
+<h2 class="a" style="--d:1">Четыре операции <b>и одно условие</b></h2>
+<div class="cols c4">
+<div class="card a" style="--d:2"><h3>Сумма</h3><div class="big"><var>A</var>+<var>B</var></div><p>Произошло хотя бы одно: в цель попал первый выстрел, второй или оба.</p></div>
+<div class="card a" style="--d:3"><h3>Произведение</h3><div class="big"><var>A</var>·<var>B</var></div><p>Произошли оба сразу: обе пули попали в цель.</p></div>
+<div class="card a" style="--d:4"><h3>Разность</h3><div class="big"><var>A</var>−<var>B</var></div><p><var>A</var> произошло, а <var>B</var> нет.</p></div>
+<div class="card fill a" style="--d:5"><h3>Несовместные</h3><div class="big"><var>A</var>·<var>B</var>=<var>V</var></div><p>Появление одного исключает другое. Это ключ к теореме сложения.</p></div>
+</div>
+<p class="a note" style="--d:6">Противоположное событие Ā: A + Ā = U, A · Ā = V.</p>
+</section>
+
+<section class="slide light">
+<div class="meta a">03 · Классическое определение</div>
+<h2 class="a" style="--d:1">Вероятность — это <b>доля</b></h2>
+<div class="cols c2" style="align-items:center">
+<div class="a" style="--d:2"><div class="f"><var>P</var>(<var>A</var>) = <span class="fr"><span><var>m</var></span><span><var>n</var></span></span></div>
+<p style="margin-top:3vh"><var>m</var> — число исходов, благоприятных для <var>A</var>; <var>n</var> — число всех равновозможных исходов.</p>
+<p class="note">Условия: исходов конечное число, и они равновозможны.</p></div>
+<div class="a" style="--d:3"><span class="tag">0 ≤ P(A) ≤ 1</span><span class="tag">P(U) = 1</span><span class="tag">P(V) = 0</span><span class="tag">P(Ā) = 1 − P(A)</span>
+<p style="margin-top:2vh">Пример: в ящике 3 белых, 5 красных и 4 чёрных шара. Всего <var>n</var> = 12 исходов. Вероятность вытащить белый шар: <span class="fr"><span>3</span><span>12</span></span> = <b>¼</b>.</p></div>
+</div>
+</section>
+
+<section class="slide dark">
+<div class="meta a">04 · Пример: два кубика</div>
+<h2 class="a" style="--d:1">Какова вероятность, что сумма очков <b>равна <span id="sv">10</span>?</b></h2>
+<div class="cols c2" style="align-items:center">
+<div class="a" style="--d:2"><div class="dice" id="dice"></div></div>
+<div class="a" style="--d:3"><p style="margin-bottom:1.6vh">Выберите сумму:</p><div id="btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:3vh"></div>
+<div class="big-n"><span class="fr"><span id="m">3</span><span>36</span></span> = <span id="pr">1/12</span></div>
+<p class="note" id="pd">≈ 0,083 · благоприятные: 4+6, 5+5, 6+4</p></div>
+</div>
+</section>
+
+<section class="slide light">
+<div class="meta a">05 · Теорема сложения</div>
+<h2 class="a" style="--d:1">Для несовместных события <b>вероятности складываются</b></h2>
+<div class="f a" style="--d:2;margin-bottom:4vh"><var>P</var>(<var>A</var>+<var>B</var>) = <var>P</var>(<var>A</var>) + <var>P</var>(<var>B</var>)</div>
+<div class="cols c3">
+<div class="card a" style="--d:3"><h3>Следствие 1</h3><p>Для любого числа попарно несовместных событий вероятность суммы равна сумме вероятностей.</p></div>
+<div class="card a" style="--d:4"><h3>Следствие 2</h3><p>Для полной группы событий: <var>P</var>(<var>A</var>)+<var>P</var>(<var>B</var>)+… = 1.</p></div>
+<div class="card fill a" style="--d:5"><h3>Следствие 3</h3><p><var>P</var>(Ā) = 1 − <var>P</var>(<var>A</var>). Часто проще найти вероятность противоположного.</p></div>
+</div>
+<p class="note a" style="--d:6">Шары: P(красный или чёрный) = 5/12 + 4/12 = 3/4, значит P(белый) = 1 − 3/4 = 1/4.</p>
+</section>
+
+<section class="slide blue">
+<div class="grid"></div>
+<div class="meta a">06 · Статистическое определение</div>
+<h2 class="a" style="--d:1">Когда исходы неравновозможны — <b>считаем частоту</b></h2>
+<div class="cols c2" style="align-items:center">
+<div class="a" style="--d:2"><div class="f"><var>W</var><sub>n</sub>(<var>A</var>) = <span class="fr"><span><var>m</var></span><span><var>n</var></span></span> → <var>p</var></div>
+<p style="margin-top:2.4vh">При большом числе испытаний относительная частота стабилизируется около числа <var>p</var> — статистической вероятности.</p>
+<div style="margin-top:2.4vh;display:flex;gap:8px"><button onclick="flip(10)">+10</button><button onclick="flip(100)">+100</button><button onclick="flip(1000)">+1000</button><button onclick="reset()">Сброс</button></div></div>
+<div class="a" style="--d:3"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><line x1="0" y1="50" x2="400" y2="50" stroke="#fff" stroke-dasharray="4 4" opacity=".6"/><polyline id="pl" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" points=""/></svg>
+<p class="note" style="color:#fff;opacity:.9">Подбрасываний: <span id="cn">0</span> · гербов: <span id="cm">0</span> · W = <span id="cw">—</span></p></div>
+</div>
+</section>
+
+<div id="bar"></div>
+<div id="hint">← → листать</div>
+<div id="nav"><button onclick="go(i-1)">←</button><span id="cnt">1 / 7</span><button onclick="go(i+1)">→</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+S.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+document.getElementById('cnt').textContent=(i+1)+' / '+S.length;
+try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
+else if(['ArrowLeft','PageUp'].includes(e.key)){go(i-1)}
+else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(i+(d<0?1:-1));tx=null});
+/* кубики */
+const dice=document.getElementById('dice'),btns=document.getElementById('btns');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function showSum(s){
+dice.innerHTML='';const pairs=[];
+for(let r=0;r<=6;r++)for(let c=0;c<=6;c++){const d=document.createElement('div');
+if(!r&&!c){dice.appendChild(d);continue}
+if(!r){d.textContent=c;d.className='h'}else if(!c){d.textContent=r;d.className='h'}
+else{d.textContent=r+c;if(r+c===s){d.className='hit';pairs.push(r+'+'+c)}}
+dice.appendChild(d)}
+const m=pairs.length,g=gcd(m,36);
+document.getElementById('sv').textContent=s;document.getElementById('m').textContent=m;
+document.getElementById('pr').textContent=(m/g)+'/'+(36/g);
+document.getElementById('pd').textContent='≈ '+(m/36).toFixed(3).replace('.',',')+' · благоприятные: '+pairs.join(', ');
+[...btns.children].forEach(b=>b.classList.toggle('on',+b.textContent===s))}
+for(let s=2;s<=12;s++){const b=document.createElement('button');b.textContent=s;b.onclick=()=>showSum(s);btns.appendChild(b)}
+showSum(10);
+/* монета */
+let N=0,M=0,pts=[];
+function flip(k){for(let j=0;j<k;j++){N++;if(Math.random()<.5)M++;pts.push(M/N)}draw()}
+function reset(){N=M=0;pts=[];draw()}
+function draw(){
+document.getElementById('cn').textContent=N;document.getElementById('cm').textContent=M;
+document.getElementById('cw').textContent=N?(M/N).toFixed(3).replace('.',','):'—';
+const L=pts.length,st=Math.max(1,Math.floor(L/400));let p='';
+for(let j=0;j<L;j+=st)p+=(j/Math.max(L-1,1)*400).toFixed(1)+','+(100-pts[j]*100).toFixed(1)+' ';
+document.getElementById('pl').setAttribute('points',p)}
+const h=parseInt(location.hash.slice(1));go(h>0&&h<=S.length?h-1:0);
+</script>
+</body>
+</html>
