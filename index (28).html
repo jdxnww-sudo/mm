@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Семейство Сосновые (Pinaceae) · Дендрология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--a:#FFD400;--k:#0A0A0A;--t:#F4F4F0;--m:#8d8d85;--l:#2c2c29}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--k);color:var(--t);overflow:hidden;font:300 max(15px,1.08vw)/1.5 Inter,"Helvetica Neue",Helvetica,Arial,"Noto Sans","Microsoft YaHei UI",sans-serif}
+.sl{position:absolute;inset:0;padding:8vh 5vw 11vh;display:none;flex-direction:column}
+.sl.on{display:flex}.sl.on>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.sl.on>*:nth-child(2){animation-delay:.08s}.sl.on>*:nth-child(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(2.5vh)}to{opacity:1;transform:none}}
+.sl.ac{background:var(--a);color:var(--k)}
+.kk{font:500 max(13px,.82vw) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.ac .kk{color:var(--k)}
+h1,h2{font-weight:200;line-height:1;letter-spacing:-.035em}
+h2{font-size:min(4.6vw,8.2vh);margin:1.4vh 0 3.6vh}
+h1{font-size:min(12.5vw,22vh)}
+.mn{flex:1;display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;min-height:0}
+.mn.one{grid-template-columns:1fr}
+.lf{min-height:0;overflow:hidden}
+.tb{width:100%;border-collapse:collapse}
+.tb tr{border-top:1px solid var(--l);cursor:pointer;transition:background .25s}
+.tb tr:last-child{border-bottom:1px solid var(--l)}
+.tb tr.act{background:rgba(255,212,0,.09);box-shadow:inset 3px 0 0 var(--a)}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:1.5vh 1vw;font-weight:400}
+.tb th{font-weight:500;width:25%}
+.tb th i{display:block;font-weight:300;color:var(--a);font-size:.92em}
+.tb .h{font:500 max(13px,.78vw) ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--m);cursor:default}
+.tb tr:first-child{cursor:default}
+.nt{margin-top:1.6vh;color:var(--m);font-size:.82em}
+.stage{position:relative;border:1px solid var(--l);min-height:0;background:#0f0f0e;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gb{position:absolute;left:0;right:0;bottom:0;display:flex;border-top:1px solid var(--l);z-index:2}
+.gb button{flex:1;padding:1.1vh .4vw;background:#0A0A0A;color:var(--t);border:0;border-right:1px solid var(--l);font:500 max(13px,.8vw) Inter,sans-serif;cursor:pointer;transition:.2s}
+.gb button:last-child{border:0}.gb button.act,.gb button:hover{background:var(--a);color:#0A0A0A}
+.hint{position:absolute;left:1vw;top:1.2vh;z-index:2;font:500 max(12px,.7vw) ui-monospace,monospace;letter-spacing:.14em;color:var(--m);text-transform:uppercase}
+.kp{display:flex;gap:4vw;margin:3vh 0}
+.kp b{display:block;font-weight:200;font-size:min(8.5vw,15vh);color:var(--a);line-height:1;letter-spacing:-.04em}
+.kp span{font-weight:400}
+.ac .kp b{color:var(--k)}
+.bars{margin-top:2.4vh;display:grid;gap:1.2vh}
+.br{display:grid;grid-template-columns:11vw 1fr;gap:1vw;align-items:center;font-weight:400}
+.br i{display:block;height:1.2vh;background:var(--l)}.br u{display:block;height:100%;background:var(--a);transition:width .6s}
+.chip{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.5em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--l);border:1px solid var(--l)}
+.cards div{background:var(--k);padding:2.2vh 1.4vw}.cards b{display:block;font-weight:500;color:var(--a);margin-bottom:.8vh}
+.ac .cards{background:var(--k);border-color:var(--k)}.ac .cards div{background:var(--a)}.ac .cards b{color:var(--k)}
+.ac .cards div{border:0;outline:1px solid var(--k)}
+.big{font-weight:200;font-size:min(6vw,11vh);line-height:1.02;letter-spacing:-.035em}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--l);border:1px solid var(--l);flex:1}
+.plan div{background:var(--k);padding:2.4vh 1.6vw;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.25s}
+.plan div:hover{background:var(--a);color:#0A0A0A}.plan div:hover span{color:#0A0A0A}
+.plan span{font-weight:200;font-size:min(4.2vw,7.5vh);color:var(--a);line-height:1}.plan b{font-weight:400;font-size:1.25em}
+.chrome{position:fixed;left:5vw;right:5vw;bottom:3.2vh;display:flex;justify-content:space-between;font:500 max(12px,.72vw) ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--m);z-index:9;pointer-events:none}
+.top{position:fixed;left:5vw;top:3vh;font:500 max(12px,.72vw) ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--m);z-index:9}
+body.lt .chrome,body.lt .top{color:#0A0A0A}
+.pg{position:fixed;left:0;bottom:0;height:.6vh;background:var(--a);z-index:10;transition:width .5s}
+body.lt .pg{background:#0A0A0A}
+#ov{position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:20;display:none;padding:6vh 5vw;grid-template-columns:repeat(5,1fr);gap:1px;align-content:start;overflow:auto}
+#ov.on{display:grid}#ov div{border:1px solid var(--l);padding:1.6vh 1vw;cursor:pointer;min-height:11vh}
+#ov div:hover,#ov div.cur{background:var(--a);color:#0A0A0A}#ov em{display:block;font:500 12px ui-monospace,monospace;color:var(--m);font-style:normal}
+#ov div:hover em,#ov div.cur em{color:#0A0A0A}
+.cv{display:grid;grid-template-columns:1.2fr 1fr;gap:3vw;flex:1;min-height:0}
+.cv .sub{font-size:1.3em;font-weight:300;max-width:34vw;margin-top:3vh}
+.bar{width:7vw;height:1.2vh;background:var(--a);margin:4vh 0 3vh}
+@media(max-width:800px){.mn,.cv{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.plan{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">Дендрология · Pinaceae</div>
+<div id="deck"></div>
+<div class="chrome"><span id="ct">01 / 15</span><span>← → листать · F экран · Esc обзор · перетаскивай 3D-модели</span></div>
+<div class="pg" id="pg"></div>
+<div id="ov"></div>
+
+<script>
+/* ---------- ДАННЫЕ ---------- */
+const G=[
+{n:'Сосна обыкновенная',l:'Pinus sylvestris',tr:'Pineae (Сосновые)',h:'25–40 м',d:'до 1 м',
+ crown:'Яйцевидная, у старых деревьев зонтиковидная; высоко поднята над голым стволом',
+ bark:'Внизу толстая, бурая, глубоко трещиноватая; вверху тонкая, рыжевато-оранжевая, отслаивается плёнками',bc:'#8a5a3c',bc2:'#d2691e',th:'у комля 3–8 см, вверху тонкая',
+ nd:'По 2 в пучке на укороченных побегах, 4–7 см; на удлинённых редуцирована. Живёт 2–4 года',
+ cone:'Яйцевидно-конические, 3–6 см; чешуи с щитком (апофизом) и пупком. Оплодотворение через год — семена созревают в конце 2-го сезона; крылатые',
+ eco:'Светолюбива, неприхотлива к почве, зимостойка. Пионер на песках, гарях и болотах; чувствительна к загрязнению воздуха',
+ use:'Строительная древесина; смола-живица → скипидар и канифоль; главная порода лесных культур и защитных насаждений',
+ area:'Почти вся Евразия: от Испании и Шотландии до Тихого океана; Урал, Сибирь, Кавказ',eb:[5,4,2,2]},
+{n:'Ель обыкновенная',l:'Picea abies',tr:'Abieteae (Пихтовые)',h:'30–50 м',d:'до 1–1,5 м',
+ crown:'Узкоконическая, правильная, с мутовчатыми ветвями до самой земли',
+ bark:'Тонкая, красновато-серая, чешуйчатая — отслаивается мелкими пластинками',bc:'#7a5c4a',bc2:'#9a7a64',th:'0,5–1,5 см (тонкая)',
+ nd:'Одиночная, спирально на удлинённых побегах, 1–3 см, четырёхгранная. Многолетняя',
+ cone:'Цилиндрические, 10–16 см, висячие. Семена созревают в год опыления, крылатые',
+ eco:'Теневынослива, требовательна к влаге и почве; корни поверхностные — страдает от ветровала и короеда',
+ use:'Целлюлоза и бумага; резонансная древесина для музыкальных инструментов; строительный лес',
+ area:'Северная и Восточная Европа, Карпаты, Урал; на востоке её заменяет ель сибирская',eb:[2,4,4,4]},
+{n:'Пихта сибирская',l:'Abies sibirica',tr:'Abieteae (Пихтовые)',h:'30–35 м (до 40)',d:'0,5–0,8 м',
+ crown:'Узкая, густая, остроконечная; ветви опущены книзу',
+ bark:'Гладкая, серая, с смоляными желвачками (бугорками) — долго не трескается',bc:'#8d8d86',bc2:'#a8a8a0',th:'0,5–1 см (тонкая, гладкая)',
+ nd:'Одиночная, плоская, мягкая, 2–3 см; снизу две белые полоски. Только удлинённые побеги',
+ cone:'Цилиндрические, стоячие, 5–10 см. Созревают в год опыления, распадаются на чешуи — остаётся стержень',
+ eco:'Самая теневыносливая, влаго- и теплолюбива; чувствительна к дыму и пожарам. Основа тёмнохвойной тайги',
+ use:'Лёгкая древесина, целлюлоза; пихтовое масло (медицина, парфюмерия)',
+ area:'Урал, Западная и Восточная Сибирь; близкие виды — на Кавказе (пихта кавказская) и в Карпатах',eb:[1,3,5,4]},
+{n:'Лиственница сибирская',l:'Larix sibirica',tr:'Lariceae (Лиственничные)',h:'30–45 м',d:'до 1 м',
+ crown:'Конусовидная, ажурная, негустая; у старых — округлая',
+ bark:'Толстая, тёмно-бурая, глубоко бороздчатая, с красноватой внутренней корой',bc:'#5a3d32',bc2:'#7a4e3a',th:'у комля 5–15 см (толстая)',
+ nd:'Пучки по 30–50 шт. на укороченных побегах, мягкая, 2–4 см. Единственная в семействе опадает ежегодно',
+ cone:'Мелкие, округло-яйцевидные, 2–4 см. Семена созревают в 1-й год; шишки висят после вылета семян ещё 2–3 года',
+ eco:'Самая светолюбивая и морозостойкая; растёт на вечной мерзлоте, быстрорастущая, пионер вырубок и гарей',
+ use:'Прочная гнилостойкая древесина — сваи, причалы, шпалы; живица, арабиногалактан',
+ area:'Урал, Сибирь, Дальний Восток — крупнейшие в мире лиственничные леса на вечной мерзлоте',eb:[5,5,1,3]}
+];
+const EL=['Светолюбие','Морозостойкость','Теневыносливость','Требоват. к влаге'];
+const tbl=cols=>`<table class="tb">${cols.length>1?`<tr><th></th>${cols.map(c=>`<th class="h">${c[1]}</th>`).join('')}</tr>`:''}${G.map((g,i)=>`<tr data-i="${i}"><th>${g.n}${cols.some(c=>c[0]=='l')?'':`<i>${g.l}</i>`}</th>${cols.map(c=>`<td>${g[c[0]]}</td>`).join('')}</tr>`).join('')}</table>`;
+const P=(cols,k,t,m,x='',nt='')=>({c:'',k,t,m,b:tbl(cols)+(nt?`<p class="nt">${nt}</p>`:'')+x});
+const barsH=()=>`<div class="bars" id="bars"></div>`;
+
+const SL=[
+{raw:`<section class="sl"><div class="kk">Дендрология · Конспект лекции</div><div class="cv"><div><h1>Сосновые</h1><div class="bar"></div><div class="big" style="font-size:min(3.4vw,6vh);color:var(--a)">Pinaceae</div><p class="sub">Отдел Голосеменные · Класс Хвойные<br>Пихта · Ель · Сосна · Лиственница</p></div><div class="stage" data-m="tree" data-fix="0"><div class="hint">3D · тяни мышью</div></div></div></section>`},
+{c:'',k:'Систематика',t:'Положение в системе',b:`<table class="tb"><tr><th>Отдел</th><td>Голосеменные <i style="color:var(--a)">Pinophyta</i></td></tr><tr><th>Класс</th><td>Хвойные <i style="color:var(--a)">Pinopsida</i></td></tr><tr><th>Семейство</th><td>Сосновые <i style="color:var(--a)">Pinaceae</i></td></tr></table><div class="kp"><div><b>11</b><span>родов</span></div><div><b>250+</b><span>видов</span></div><div><b>4</b><span>рода в России</span></div></div><p>Основные лесообразователи тайги и хвойных лесов гор: Урал, Сибирь, Дальний Восток, Карпаты, Кавказ. Одно из важнейших семейств для мирового лесного хозяйства.</p>`,m:'trees'},
+{raw:`<section class="sl"><div class="kk">Содержание</div><h2>План презентации</h2><div class="plan">${['Название','Размеры','Крона','Кора','Хвоя','Плоды и семена','Экологическое состояние','Экономические свойства','Ареал'].map((x,i)=>`<div data-go="${i+4}"><span>0${i+1}</span><b>${x}</b></div>`).join('')}</div></section>`},
+{c:'',k:'Три трибы семейства',t:'Триба — ранг ниже семейства, выше рода',b:`<table class="tb"><tr><th></th><th class="h">Побеги и хвоя</th><th class="h">Шишки и семена</th><th class="h">Роды</th></tr>
+<tr><th>Пихтовые<i>Abieteae</i></th><td>Только удлинённые побеги; хвоя одиночная</td><td>Яйцевидные, цилиндрические; рассыпаются или раскрываются. Семена созревают в год опыления</td><td>Пихта, ель, псевдотсуга, тсуга</td></tr>
+<tr><th>Лиственничные<i>Lariceae</i></th><td>Удлинённые и укороченные; на укороченных пучки по 30–50. У лиственницы опадает, у кедра держится 2–3 года</td><td>Округло-яйцевидные. Лиственница — 1 год; кедр — 2–3-й год, распадаются</td><td>Лиственница, кедр</td></tr>
+<tr><th>Сосновые<i>Pineae</i></th><td>Удлинённые и укороченные; на укороченных по 2–3–5. На удлинённых редуцирована</td><td>Твёрдые, деревянистые, чешуи с щитком и пупком. Семена — в конце 2-го сезона</td><td>Сосна</td></tr></table>`,m:''},
+P([['l','Латинское название'],['tr','Триба']],'01 · Название','Русское и латинское название','tree'),
+P([['h','Высота'],['d','Диаметр ствола']],'02 · Размеры','Высота и диаметр','trees','','Типичные значения для вида-эдификатора; высоты на 3D-сцене показаны в масштабе. Уточняйте по справочнику.'),
+P([['crown','Форма кроны']],'03 · Крона','Форма кроны','tree'),
+P([['bark','Цвет и рельеф'],['th','Толщина']],'04 · Кора','Цвет и толщина коры','bark'),
+P([['nd','Хвоя']],'05 · Листья (хвоя)','Хвоя: расположение и срок жизни','needle','<div class="kp" style="margin:2vh 0 0"><div><b>1 см</b><span>ель кавказская</span></div><div><b>45 см</b><span>сосна болотная</span></div><div><b>2–50</b><span>хвоинок в пучке</span></div></div>'),
+P([['cone','Шишки и семена']],'06 · Плод и семена','Шишки и созревание семян','cone','','Макростробил: спиральные семенные чешуи, 2 семяпочки у основания, снизу всегда кроющая чешуя.'),
+P([['eco','Экологические свойства']],'07 · Экологическое состояние','Требования к среде','trees',barsH()),
+P([['use','Применение']],'08 · Экономические свойства','Хозяйственное значение','trees'),
+P([['area','Область распространения']],'09 · Ареал','Где растут','globe','','Схематичное положение ареалов, не карта. Точки — выбранный род.'),
+{c:'ac',k:'Шпаргалка',t:'Запомнить главное',b:`<div class="cards"><div><b>Пучки на укороченных побегах</b>Abieteae — нет (одиночная) · Lariceae — 30–50 · Pineae — 2–3–5</div><div><b>Сроки созревания семян</b>Пихтовые и лиственница — в год опыления · сосны — конец 2-го сезона · кедр — 2–3-й год</div><div><b>Распадающиеся шишки</b>Характерны для пихты и кедра. Лиственница — единственная с ежегодным листопадом</div></div><p style="margin-top:3vh;font-size:1.2em">Деревья однодомные; пыльца с 2 воздушными мешками; семена крылатые или бескрылые.</p>`,m:''},
+{raw:`<section class="sl ac"><div class="kk">Дендрология · Pinaceae</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center"><h1 style="font-size:min(10vw,18vh)">Спасибо<br>за внимание</h1><div class="bar" style="background:#0A0A0A"></div><div class="big" style="font-size:min(3vw,5.5vh)">Вопросы?</div></div></section>`}
+];
+
+/* ---------- СЛАЙДЫ ---------- */
+const deck=document.getElementById('deck');
+deck.innerHTML=SL.map(s=>s.raw?s.raw:`<section class="sl ${s.c}" data-m="${s.m||''}"><div class="kk">${s.k}</div><h2>${s.t}</h2><div class="mn ${s.m?'':'one'}"><div class="lf">${s.b}</div>${s.m?`<div class="stage" data-m="${s.m}"><div class="hint">3D · тяни мышью</div></div>`:''}</div></section>`).join('');
+const S=[...document.querySelectorAll('.sl')];
+const ov=document.getElementById('ov');
+ov.innerHTML=S.map((s,i)=>`<div data-go="${i}"><em>${String(i+1).padStart(2,'0')}</em>${(s.querySelector('h2,h1')||{}).innerText||''}</div>`).join('');
+
+/* ---------- 3D ---------- */
+const A=0xFFD400,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.65,metalness:.05});
+const M=(geo,c=A,e)=>{const m=new THREE.Mesh(geo,mat(c));if(e)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),new THREE.LineBasicMaterial({color:0,transparent:true,opacity:.35})));return m};
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const Sc=new THREE.Scene(),Cam=new THREE.PerspectiveCamera(40,1,.1,200);
+Sc.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,8,6);Sc.add(dl);
+let grp=null,idx=0,gi=0,kind='',drag=false,lx=0,look=3;
+
+function tiers(t,H,n,r0,hh,seg,y0,y1){for(let k=0;k<n;k++){const f=k/(n-1),r=H*r0*(1-f)+H*.02,c=M(new THREE.ConeGeometry(r,H*hh,seg),A,1);c.position.y=H*(y0+(y1-y0)*f)+H*hh/2;c.rotation.y=k*.7;t.add(c)}}
+function tree(i,H,x=0){const t=new THREE.Group();t.position.x=x;
+ const tr=M(new THREE.CylinderGeometry(.025*H,.05*H,H*.97,8),0xdddddd);tr.position.y=H*.485;t.add(tr);
+ if(i==0)[[0,.9,0,.13],[.1,.78,.05,.15],[-.1,.7,-.06,.16],[.05,.6,.1,.12],[-.12,.86,.08,.1],[.12,.9,-.08,.09]].forEach(p=>{const s=M(new THREE.IcosahedronGeometry(p[3]*H,1),A,1);s.scale.set(1.35,.55,1.35);s.position.set(p[0]*H,p[1]*H,p[2]*H);t.add(s)});
+ if(i==1)tiers(t,H,10,.2,.2,9,.08,.86);if(i==2)tiers(t,H,12,.12,.18,8,.04,.88);if(i==3)tiers(t,H,9,.17,.14,6,.1,.88);
+ return t}
+const B={
+ tree(g,i){g.add(tree(i,6));look=3;Cam.position.set(0,3.4,11)},
+ trees(g,i){const hs=[.72,.92,.7,.86];[0,1,2,3].forEach(k=>{const t=tree(k,8*hs[k],(k-1.5)*3.1);if(k!=i)t.traverse(o=>{if(o.material&&o.material.color.getHex()==A)o.material=mat(0x6b5c00)});g.add(t)});
+  const gr=new THREE.GridHelper(14,14,0x444444,0x222222);g.add(gr);look=3.4;Cam.position.set(0,4.5,17)},
+ cone(g,i){const C=[{L:3,R:1,N:75,w:.6},{L:5,R:.8,N:120,w:.42,f:1},{L:4,R:.8,N:90,w:.5},{L:2.2,R:.9,N:60,w:.42}][i],h=new THREE.Group();
+  if(i==2)h.add(M(new THREE.CylinderGeometry(.09,.09,C.L,8),0xdddddd)).position.y=0;
+  for(let k=0;k<C.N;k++){const t=(k+.5)/C.N,r=C.R*Math.pow(Math.sin(Math.PI*(.08+.84*t)),.7),a=k*2.39996,m=M(new THREE.BoxGeometry(.16,C.w*.6,C.w*.55),A,1);
+   m.rotation.order='YZX';m.rotation.y=-a;m.rotation.z=-.45;m.position.set(Math.cos(a)*r,t*C.L,Math.sin(a)*r);h.add(m)}
+  h.position.y=C.f?C.L/2:-C.L/2;if(C.f)h.rotation.z=Math.PI;const w=new THREE.Group();w.add(h);g.add(w);look=0;Cam.position.set(0,1,C.L*1.9+3)},
+ needle(g,i){const nd=(o,d,len,r=.035)=>{d=d.normalize();const m=M(new THREE.CylinderGeometry(0,r,len,4),A);m.position.copy(o).addScaledVector(d,len/2);m.quaternion.setFromUnitVectors(V(0,1,0),d);g.add(m)};
+  const sh=M(new THREE.CylinderGeometry(.06,.06,7.4,8),0xdddddd);sh.rotation.z=Math.PI/2;g.add(sh);
+  if(i==1)for(let k=0;k<44;k++){const a=k*2.4;nd(V(-3.3+k*.15,0,0),V(.6,Math.cos(a)*.8,Math.sin(a)*.8),1,.035)}
+  if(i==2)for(let k=0;k<36;k++){const s=k%2?1:-1;nd(V(-3.3+k*.19,0,0),V(.5,.15,s*.85),1.1,.05)}
+  if(i==0)for(let j=0;j<6;j++){const a=j*2.4,o=V(-3.1+j*1.2,Math.cos(a)*.1,Math.sin(a)*.1),p=V(0,-Math.sin(a),Math.cos(a));[1,-1].forEach(s=>nd(o,V(.3,Math.cos(a),Math.sin(a)).addScaledVector(p,s*.14),2.3,.04))}
+  if(i==3)for(let j=0;j<13;j++){const a=j*2.4,o=V(-3.3+j*.55,Math.cos(a)*.15,Math.sin(a)*.15);for(let m=0;m<26;m++){const f=m/26*6.283;nd(o,V(.6,.8*Math.cos(f),.8*Math.sin(f)),1.1+(m%3)*.12,.022)}}
+  g.rotation.x=.3;look=0;Cam.position.set(0,1.5,9)},
+ bark(g,i){const P=[{f:(a,y)=>.14*Math.abs(Math.sin(7*a+1.3*Math.sin(y*1.1)))+.04*Math.sin(y*7+a*3),c1:0x6b4a38,c2:0xd2691e,sp:1},
+  {f:(a,y)=>.07*Math.sin(a*18)*Math.sin(y*9+a*5)+.02,c1:0x7a5c4a,c2:0x8a6a58},{f:(a,y)=>.015*Math.sin(y*9)*Math.sin(a*6)+.04*Math.pow(Math.max(0,Math.sin(a*11+y*6)*Math.sin(y*13-a*4)),6),c1:0x8d8d86,c2:0xa0a098},
+  {f:(a,y)=>.2*Math.abs(Math.sin(5*a+.8*Math.sin(y*.9)))+.05*Math.sin(y*5+a*2),c1:0x4e3329,c2:0x6e4636}][i];
+  const geo=new THREE.CylinderGeometry(1.3,1.3,5,72,70,true),pos=geo.attributes.position,col=[];
+  for(let k=0;k<pos.count;k++){const x=pos.getX(k),y=pos.getY(k),z=pos.getZ(k),a=Math.atan2(z,x),d=P.f(a,y);pos.setXYZ(k,Math.cos(a)*(1.3+d),y,Math.sin(a)*(1.3+d));
+   const f=P.sp?Math.min(1,Math.max(0,(y-.2)/1.6)):.5,c=new THREE.Color(P.c1).lerp(new THREE.Color(P.c2),f).multiplyScalar(.55+Math.min(.45,d*3.2));col.push(c.r,c.g,c.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
+  g.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide,roughness:.9})));look=0;Cam.position.set(0,2.2,5.6)},
+ globe(g,i){const bx=[[38,69,-9,140],[44,68,5,100],[48,66,35,135],[45,72,50,150]];
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(2.96,32,20),new THREE.MeshBasicMaterial({color:0x111110})));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(3,24,14),new THREE.MeshBasicMaterial({color:0x555555,wireframe:true,transparent:true,opacity:.45})));
+  bx.forEach((b,k)=>{const v=[];for(let n=0;n<900;n++){const la=(b[0]+Math.random()*(b[1]-b[0]))*Math.PI/180,lo=(b[2]+Math.random()*(b[3]-b[2])-70)*Math.PI/180;v.push(3.03*Math.cos(la)*Math.sin(lo),3.03*Math.sin(la),3.03*Math.cos(la)*Math.cos(lo))}
+   const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.add(new THREE.Points(ge,new THREE.PointsMaterial({color:k==i?A:0x4a4a45,size:k==i?.07:.045})))});
+  g.rotation.x=.45;look=0;Cam.position.set(0,0,9.2)}
+};
+function build(){if(grp)Sc.remove(grp);grp=new THREE.Group();(B[kind]||(()=>{}))(grp,gi);Sc.add(grp);Cam.lookAt(0,look,0)}
+function fit(st){if(!st)return;const w=st.clientWidth,h=st.clientHeight;if(w&&h){R.setSize(w,h,false);Cam.aspect=w/h;Cam.updateProjectionMatrix()}}
+(function loop(){requestAnimationFrame(loop);if(grp&&R.domElement.parentNode){if(!drag)grp.rotation.y+=.005;R.render(Sc,Cam)}})();
+R.domElement.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{if(drag&&grp){grp.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}});
+['pointerup','pointercancel'].forEach(n=>R.domElement.addEventListener(n,()=>drag=false));
+
+/* ---------- ЛОГИКА ---------- */
+function sel(i){gi=i;const s=S[idx];s.querySelectorAll('.tb tr[data-i]').forEach(r=>r.classList.toggle('act',+r.dataset.i==i));
+ s.querySelectorAll('.gb button').forEach((b,k)=>b.classList.toggle('act',k==i));
+ const bs=s.querySelector('#bars');if(bs)bs.innerHTML=EL.map((e,k)=>`<div class="br"><span>${e}</span><i><u style="width:${G[i].eb[k]*20}%"></u></i></div>`).join('')+`<p class="nt">Условная шкала 1–5 · ${G[i].n}</p>`;
+ build()}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k==n));idx=n;
+ document.getElementById('ct').textContent=String(n+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+ document.getElementById('pg').style.width=((n+1)/S.length*100)+'%';
+ document.body.classList.toggle('lt',S[n].classList.contains('ac'));location.hash=n+1;
+ const st=S[n].querySelector('.stage');if(R.domElement.parentNode)R.domElement.remove();
+ if(st){kind=st.dataset.m;st.prepend(R.domElement);
+  if(!st.querySelector('.gb')&&st.dataset.fix===undefined){const b=document.createElement('div');b.className='gb';b.innerHTML=G.map((g,k)=>`<button data-i="${k}">${g.n.split(' ')[0]}</button>`).join('');st.appendChild(b)}
+  fit(st);sel(st.dataset.fix!==undefined?+st.dataset.fix:gi)}
+ else{grp&&Sc.remove(grp);grp=null}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],.tb tr[data-i],.gb button');if(!t)return;
+ if(t.dataset.go!==undefined){ov.classList.remove('on');go(+t.dataset.go)}else sel(+t.dataset.i)});
+addEventListener('keydown',e=>{const k=e.key;
+ if(k=='ArrowRight'||k==' '||k=='PageDown')go(idx+1);else if(k=='ArrowLeft'||k=='PageUp')go(idx-1);
+ else if(k=='Home')go(0);else if(k=='End')go(S.length-1);
+ else if(k=='f'||k=='F'||k=='а'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(k=='Escape'){ov.classList.toggle('on');[...ov.children].forEach((c,i)=>c.classList.toggle('cur',i==idx))}});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(idx+(d<0?1:-1))});
+addEventListener('wheel',e=>{if(e.target.closest('.stage'))return;if(Math.abs(e.deltaY)>40){clearTimeout(window._w);window._w=setTimeout(()=>go(idx+(e.deltaY>0?1:-1)),60)}},{passive:true});
+addEventListener('resize',()=>fit(S[idx].querySelector('.stage')));
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>
